@@ -1,7 +1,6 @@
 # Raytracer
 
-A terminal-rendered 2D ray marcher and pseudo-3D raycaster, built from scratch in C++ with ncurses. No graphics libraries, no game engines — just math and colored terminal cells.
-
+A terminal-rendered 2D ray marcher and pseudo-3D raycaster, built from scratch in C++ with ncurses.
 ## What it does
 
 Both programs render a first-person view of a 2D scene directly in your terminal. You walk around with WASD, look with arrow keys, and the scene redraws in real time using ncurses color pairs.
@@ -30,6 +29,7 @@ type x y size angle color
 ```
 
 Each object block is delimited by `|`. Supported types are `circle` and `square`. Color is an HSL hue value (0–360). Angle applies rotation to squares.
+Currently, objects.txt contains a purple circle and green square.
 
 ### File format: `lines.txt`
 
@@ -42,6 +42,7 @@ x1 y1 x2 y2 color
 ```
 
 Line segments grouped into layers by `|` delimiters. Each layer renders independently as its own row.
+Currently, lines.txt contains a 16 layer sphere in colors spanning the rainbow.
 
 ## Technical details
 
@@ -75,12 +76,3 @@ clang++ -std=c++2b -Wall -lncurses -o raycast raycast.cpp
 ```
 
 Make sure `objects.txt` and `lines.txt` are in the working directory.
-
-## Status
-
-- [x] 2D ray marching with reflection
-- [x] Circle and rotated-square collision
-- [x] Ray-line intersection raycaster
-- [x] HSL color with distance fog
-- [x] Real-time ncurses rendering
-- [ ] `objectstolines` converter (stub — parsing done, conversion logic TBD)
