@@ -1,0 +1,6 @@
+|
+pillar_near
+circle 8.50 -3.60 1.50 0 40
+|
+pillar_far
+circle 20.00 5.40 3.50 0 210
